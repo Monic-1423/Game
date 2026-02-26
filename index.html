@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mecha-State: Logic Protocol</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.166.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.166.1/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Mecha-State: Logic Protocol</h1>
+        <p>Design robot behavior using finite-state logic with no coding.</p>
+      </div>
+      <div class="scoreboard">
+        <div><span class="label">Clock</span><span id="clockValue">0</span></div>
+        <div><span class="label">Gate Cost</span><span id="gateCost">0</span></div>
+        <div><span class="label">Efficiency</span><span id="efficiency">100</span></div>
+      </div>
+    </header>
+
+    <main>
+      <aside class="panel" id="logicPanel">
+        <h2>Logic Workbench</h2>
+        <p class="hint">Add states, choose outputs, and define transitions with sensor conditions.</p>
+
+        <section>
+          <h3>1) Logic Components</h3>
+          <div id="componentList" class="component-list"></div>
+        </section>
+
+        <section>
+          <h3>2) State Table</h3>
+          <div id="stateList"></div>
+          <button id="addStateBtn" class="ghost">+ Add State</button>
+        </section>
+
+        <section>
+          <h3>3) Transition Rules</h3>
+          <div id="transitionList"></div>
+          <button id="addTransitionBtn" class="ghost">+ Add Transition</button>
+        </section>
+
+        <div class="actions">
+          <button id="compileBtn">Compile Logic</button>
+          <button id="toggleRunBtn" class="ghost">Run Simulation</button>
+          <button id="resetBtn" class="ghost">Reset</button>
+        </div>
+      </aside>
+
+      <section class="panel sim-panel">
+        <div class="sim-header">
+          <h2>3D Factory Simulation</h2>
+          <p id="statusText">Build your FSM and compile to start robot control.</p>
+        </div>
+        <div id="simCanvas"></div>
+        <div class="legend">
+          <div><span class="swatch red"></span>Red part → Bin A</div>
+          <div><span class="swatch blue"></span>Blue part → Bin B</div>
+          <div><span class="swatch green"></span>Sensor Beam</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Objective: maximize sorted parts while minimizing gate count. Sequential updates happen on each clock cycle.
+      </p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
